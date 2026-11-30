@@ -26,7 +26,6 @@ db.agendamentos.aggregate([
 ]);
 
 // ===== UC24: Maior atendimento por categoria =====
-// Código da UC24 aqui
 
 db.agendamentos.aggregate([
   {
@@ -44,7 +43,6 @@ db.agendamentos.aggregate([
 ])
 
 // ===== UC25: Agenda detalhada =====
-// Código da UC25 aqui
 
 db.agendamentos.aggregate([
   {
@@ -74,6 +72,95 @@ db.agendamentos.aggregate([
         nome_profissional: {
         $arrayElemAt: ["$dados_funcionario.nome", 0]
         }
+    }
+  }
+]);
+
+// [UC26] Ranking dos 3 profissionais mais bem avaliados
+
+db.profissionais.aggregate([
+  {
+    $lookup: {
+      from: "avaliacoes",
+      localField: "_id",
+      foreignField: "profissional_id",
+      as: "avaliacoes_profissional"
+    }
+  },
+  {
+    $unwind: "$avaliacoes_profissional"
+  },
+  {
+    $group: {
+      _id: "$_id",
+      nome: { $first: "$nome" },
+      media_avaliacoes: {
+        $avg: "$avaliacoes_profissional.nota"
+      },
+      total_avaliacoes: { $sum: 1 }
+    }
+  },
+  {
+    $sort: {
+      media_avaliacoes: -1,
+      total_avaliacoes: -1
+    }
+  },
+  {
+    $limit: 3
+  }
+]);
+
+// [UC27] Serviços de cada pacote com preços e descontos
+
+db.pacotes.aggregate([
+  {
+    $lookup: {
+      from: "servicos",
+      localField: "servicos_ids",
+      foreignField: "_id",
+      as: "dados_servicos"
+    }
+  },
+  {
+    $unwind: "$dados_servicos"
+  },
+  {
+    $project: {
+      _id: 0,
+      pacote: "$nome",
+      servico: "$dados_servicos.nome",
+      categoria: "$dados_servicos.categoria",
+      desconto_percentual: 1,
+      preco_original: "$dados_servicos.preco_base",
+      preco_com_desconto: {
+        $round: [
+          {
+            $cond: {
+              if: { $gt: ["$desconto_percentual", 0] },
+              then: {
+                $multiply: [
+                  "$dados_servicos.preco_base",
+                  {
+                    $subtract: [
+                      1,
+                      { $divide: ["$desconto_percentual", 100] }
+                    ]
+                  }
+                ]
+              },
+              else: "$dados_servicos.preco_base"
+            }
+          },
+          2
+        ]
+      }
+    }
+  },
+  {
+    $sort: {
+      pacote: 1,
+      servico: 1
     }
   }
 ]);

@@ -20,7 +20,23 @@ Serviços com `requer_avaliacao_previa` exigem um registro aprovado em `opcoes.a
 
 As demonstrações reajustam `srv_003` de R$ 900 para R$ 950 e reduzem os preços corporais em 10%, preservando os snapshots antigos. Adicionam duas vezes a mesma tag com `$addToSet`, cancelam `agd_018` com motivo e publicam `pacotes_rascunho` como `pacotes_sazonais`. Após remover exclusivamente os descartáveis `cli_099` e `ava_099`, recalculam notas e fidelidade a partir dos registros válidos. A saída final confere contagens, motivos de cancelamento e preservação do preço histórico.
 
-Em seguida, execute os scripts `02`, `03` e `04` na ordem do contrato. Em cada nova sessão do shell, selecione `clinica_estetica` antes das consultas.
+## Consultas incorporadas da main
+
+A carga principal e os scripts `03`/`04` usam `clinica_estetica`, com IDs `pro_001`/`srv_001` e campos como `preco_base`. As consultas `02` e as verificações `02.5` usam uma demonstração independente, `clinica_estetica_g4_demo`, com IDs `P01`/`S01` e campos como `preco`. Ambos os conjuntos foram preservados; seus documentos não devem ser misturados.
+
+O seed de demonstração que veio da main foi preservado em `scripts/01-demo-consultas.js`, com os mesmos documentos e upserts por `$setOnInsert`. Execute-o antes de `02` e `02.5`. Ele preserva documentos existentes; as verificações pressupõem os dados fictícios originais.
+
+Na pasta `MongoDB`, após carregar a base principal vazia:
+
+```powershell
+mongosh "mongodb://localhost:27017" --file scripts/01-demo-consultas.js
+mongosh "mongodb://localhost:27017" --file scripts/02-consultas-selecao.js
+mongosh "mongodb://localhost:27017" --file scripts/02.5-verificar.js
+mongosh "mongodb://localhost:27017" --file scripts/03-busca-filtros-expressoes.js
+mongosh "mongodb://localhost:27017/clinica_estetica" --file scripts/04-agregacoes-lookup.js
+```
+
+O script `04` usa o banco da conexão; por isso seu comando inclui `/clinica_estetica`. O script `03` seleciona explicitamente o banco com JavaScript compatível com `--file`.
 
 ## Validação reproduzível
 
@@ -30,10 +46,14 @@ Na pasta `MongoDB`:
 ./tests/validar-escrita.ps1
 # Se mongosh ainda não estiver no PATH:
 ./tests/validar-escrita.ps1 -Mongosh "C:/caminho/para/mongosh.exe"
+# Depois, validar a integração dos scripts incorporados da main:
+./tests/validar-merge.ps1 -Mongosh "C:/caminho/para/mongosh.exe"
 ```
 
 O executor cria um banco `clinica_estetica_testes_<instante UTC>`, substitui o destino do setup somente em memória e executa os testes contra o servidor local. Confere os estados antes/depois, preservação da renomeação, bloqueio de casos inválidos e reexecução sem alterações. Compara documentos e índices de `clinica_estetica` antes e depois para garantir sua preservação. O banco de testes permanece disponível para inspeção; nenhum banco é apagado.
 
 As evidências reais da última execução ficam em [`outputs/01-validacao-escrita.txt`](outputs/01-validacao-escrita.txt), com data UTC, banco isolado e SHA256 do setup. O resultado da revisão está em [`outputs/01-revisao-da-auditoria.md`](outputs/01-revisao-da-auditoria.md). O runner requer PowerShell e mongosh; os testes não dependem de bibliotecas externas.
+
+`validar-merge.ps1` usa o banco principal isolado da última validação de escrita e prepara outra base isolada para a demo. Executa `02` e suas 15 verificações em `02.5`, consome efetivamente os cursores de `03`/`04` e verifica a preservação das duas bases existentes. A instrumentação é temporária, sem modificar as consultas originais. Evidências em [`outputs/01-validacao-merge.txt`](outputs/01-validacao-merge.txt).
 
 As correções foram validadas em banco isolado. A base `clinica_estetica` previamente carregada foi preservada e ainda contém a versão anterior dos dados; executar o setup sobre ela continua sendo bloqueado. A atualização dessa base exige uma migração separada.

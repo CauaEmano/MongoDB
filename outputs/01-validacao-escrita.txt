@@ -1,12 +1,12 @@
-Execucao UTC: 2026-12-01T00:01:55.5135625Z
-Banco isolado mantido para inspecao: clinica_estetica_testes_20261201000155500
+Execucao UTC: 2026-12-01T00:07:24.2178395Z
+Banco isolado mantido para inspecao: clinica_estetica_testes_20261201000724202
 SHA256 do setup: 10A76BC9BE5276CDD5445047909F1739C60168D289BC44CB54D00D16FD3050AE
-Warning: Could not access fileat C:\Users\rober\AppData\Local\mongodb\mongosh\6b0e0e74a767a8932b07e4fc_log: EPERM: operation not permitted, open 'C:\Users\rober\AppData\Local\mongodb\mongosh\6b0e0e74a767a8932b07e4fc_log'
+Warning: Could not access fileat C:\Users\rober\AppData\Local\mongodb\mongosh\6b0e0fbdaa9ad7337e66dca7_log: EPERM: operation not permitted, open 'C:\Users\rober\AppData\Local\mongodb\mongosh\6b0e0fbdaa9ad7337e66dca7_log'
 {
   ping: 1,
   versao: '9.0.8'
 }
-Warning: Could not access fileat C:\Users\rober\AppData\Local\mongodb\mongosh\6b0e0e750c91cbdb1530708a_log: EPERM: operation not permitted, open 'C:\Users\rober\AppData\Local\mongodb\mongosh\6b0e0e750c91cbdb1530708a_log'
+Warning: Could not access fileat C:\Users\rober\AppData\Local\mongodb\mongosh\6b0e0fbd74cb6d8baa3c8cd3_log: EPERM: operation not permitted, open 'C:\Users\rober\AppData\Local\mongodb\mongosh\6b0e0fbd74cb6d8baa3c8cd3_log'
 ANTES DAS ATUALIZACOES
 {
   preco: 900,
@@ -105,7 +105,7 @@ ANTES DAS ATUALIZACOES
   origem_ausente: true,
   pacotes_permanentes: 4
 }
-Carga e operações de escrita concluídas em clinica_estetica_testes_20261201000155500.
+Carga e operações de escrita concluídas em clinica_estetica_testes_20261201000724202.
 {
   clientes: 8,
   profissionais: 6,
@@ -304,7 +304,7 @@ DEPOIS DAS ATUALIZAÇÕES
   total: 27,
   falhas: 0
 }
-Warning: Could not access fileat C:\Users\rober\AppData\Local\mongodb\mongosh\6b0e0e778494e7e17a90bf6f_log: EPERM: operation not permitted, open 'C:\Users\rober\AppData\Local\mongodb\mongosh\6b0e0e778494e7e17a90bf6f_log'
+Warning: Could not access fileat C:\Users\rober\AppData\Local\mongodb\mongosh\6b0e0fc0699771d7e845763f_log: EPERM: operation not permitted, open 'C:\Users\rober\AppData\Local\mongodb\mongosh\6b0e0fc0699771d7e845763f_log'
 REEXECUCAO RECUSADA: Carga interrompida: existem coleções do projeto. Use uma base vazia; nenhum dado foi removido.
 APROVADO: reexecucao recusada sem alterar documentos ou indices.
 APROVADO: base original preservada, incluindo documentos e indices.

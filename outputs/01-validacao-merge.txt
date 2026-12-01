@@ -1,0 +1,380 @@
+Execucao UTC: 2026-12-01T00:08:18.6399425Z
+Banco principal isolado: clinica_estetica_testes_20261201000724202
+Banco demo isolado: clinica_estetica_testes_20261201000724202_demo
+Warning: Could not access fileat C:\Users\rober\AppData\Local\mongodb\mongosh\6b0e0ff40228202614204e66_log: EPERM: operation not permitted, open 'C:\Users\rober\AppData\Local\mongodb\mongosh\6b0e0ff40228202614204e66_log'
+Base ficticia preparada em clinica_estetica_testes_20261201000724202_demo. Documentos existentes preservados.
+Warning: Could not access fileat C:\Users\rober\AppData\Local\mongodb\mongosh\6b0e0ff59dda217ff54c8f9e_log: EPERM: operation not permitted, open 'C:\Users\rober\AppData\Local\mongodb\mongosh\6b0e0ff59dda217ff54c8f9e_log'
+Base ficticia preparada em clinica_estetica_testes_20261201000724202_demo. Documentos existentes preservados.
+Warning: Could not access fileat C:\Users\rober\AppData\Local\mongodb\mongosh\6b0e0ff6b52f663c0398e656_log: EPERM: operation not permitted, open 'C:\Users\rober\AppData\Local\mongodb\mongosh\6b0e0ff6b52f663c0398e656_log'
+
+Q01 - Servicos faciais ativos
+{
+  _id: 'S01',
+  ativo: true,
+  categoria: 'facial',
+  duracaoMinutos: 60,
+  nome: 'Limpeza de pele',
+  preco: 120,
+  profissionaisIds: [
+    'P01',
+    'P03'
+  ]
+}
+{
+  _id: 'S02',
+  ativo: true,
+  categoria: 'facial',
+  duracaoMinutos: 45,
+  nome: 'Hidratacao facial',
+  preco: 150,
+  profissionaisIds: [
+    'P01',
+    'P06'
+  ]
+}
+{
+  _id: 'S07',
+  ativo: true,
+  categoria: 'facial',
+  duracaoMinutos: 60,
+  nome: 'Revitalizacao facial',
+  preco: 300,
+  profissionaisIds: [
+    'P03',
+    'P06'
+  ]
+}
+
+Q02 - Profissional P01
+{
+  _id: 'P01',
+  especialidades: [
+    'facial',
+    'corporal'
+  ],
+  nome: 'Ana Lima'
+}
+
+Q03 - Catalogo resumido
+{
+  nome: 'Limpeza de pele',
+  preco: 120
+}
+{
+  nome: 'Hidratacao facial',
+  preco: 150
+}
+{
+  nome: 'Massagem localizada',
+  preco: 150
+}
+{
+  nome: 'Massagem relaxante',
+  preco: 180
+}
+{
+  nome: 'Drenagem linfatica',
+  preco: 200
+}
+{
+  nome: 'Depilacao',
+  preco: 250
+}
+{
+  nome: 'Revitalizacao facial',
+  preco: 300
+}
+
+Q04 - Projecao com $project
+{
+  duracaoMinutos: 60,
+  servico: 'Limpeza de pele',
+  valorReais: 120
+}
+{
+  duracaoMinutos: 45,
+  servico: 'Hidratacao facial',
+  valorReais: 150
+}
+{
+  duracaoMinutos: 60,
+  servico: 'Revitalizacao facial',
+  valorReais: 300
+}
+
+Q05 - Ativos com preco >= 200
+{
+  _id: 'S04',
+  ativo: true,
+  categoria: 'corporal',
+  duracaoMinutos: 60,
+  nome: 'Drenagem linfatica',
+  preco: 200,
+  profissionaisIds: [
+    'P01',
+    'P02',
+    'P06'
+  ]
+}
+{
+  _id: 'S05',
+  ativo: true,
+  categoria: 'depilacao',
+  duracaoMinutos: 40,
+  nome: 'Depilacao',
+  preco: 250,
+  profissionaisIds: [
+    'P03'
+  ]
+}
+{
+  _id: 'S07',
+  ativo: true,
+  categoria: 'facial',
+  duracaoMinutos: 60,
+  nome: 'Revitalizacao facial',
+  preco: 300,
+  profissionaisIds: [
+    'P03',
+    'P06'
+  ]
+}
+
+Q06 - Exatamente duas especialidades
+{
+  _id: 'P01',
+  ativo: true,
+  email: 'ana@example.com',
+  especialidades: [
+    'facial',
+    'corporal'
+  ],
+  experienciaAnos: 8,
+  nome: 'Ana Lima'
+}
+{
+  _id: 'P04',
+  ativo: false,
+  email: null,
+  especialidades: [
+    'facial',
+    'depilacao'
+  ],
+  experienciaAnos: 3,
+  nome: 'Diego Alves'
+}
+{
+  _id: 'P06',
+  ativo: true,
+  email: 'fabio@example.com',
+  especialidades: [
+    'facial',
+    'corporal'
+  ],
+  experienciaAnos: 6,
+  nome: 'Fabio Melo'
+}
+
+Q07 - Especialidades facial E corporal
+{
+  _id: 'P01',
+  ativo: true,
+  email: 'ana@example.com',
+  especialidades: [
+    'facial',
+    'corporal'
+  ],
+  experienciaAnos: 8,
+  nome: 'Ana Lima'
+}
+{
+  _id: 'P03',
+  ativo: true,
+  email: 'carla@example.com',
+  especialidades: [
+    'facial',
+    'corporal',
+    'depilacao'
+  ],
+  experienciaAnos: 10,
+  nome: 'Carla Souza'
+}
+{
+  _id: 'P06',
+  ativo: true,
+  email: 'fabio@example.com',
+  especialidades: [
+    'facial',
+    'corporal'
+  ],
+  experienciaAnos: 6,
+  nome: 'Fabio Melo'
+}
+
+Q08 - Campo email presente
+{
+  _id: 'P01',
+  email: 'ana@example.com',
+  nome: 'Ana Lima'
+}
+{
+  _id: 'P03',
+  email: 'carla@example.com',
+  nome: 'Carla Souza'
+}
+{
+  _id: 'P04',
+  email: null,
+  nome: 'Diego Alves'
+}
+{
+  _id: 'P06',
+  email: 'fabio@example.com',
+  nome: 'Fabio Melo'
+}
+
+Q09 - Campo email ausente
+{
+  _id: 'P02',
+  ativo: true,
+  especialidades: [
+    'corporal'
+  ],
+  experienciaAnos: 5,
+  nome: 'Bruno Costa'
+}
+{
+  _id: 'P05',
+  ativo: true,
+  especialidades: [],
+  experienciaAnos: 1,
+  nome: 'Elisa Rocha'
+}
+
+Q10 - Tres ativos mais caros
+{
+  _id: 'S07',
+  nome: 'Revitalizacao facial',
+  preco: 300
+}
+{
+  _id: 'S05',
+  nome: 'Depilacao',
+  preco: 250
+}
+{
+  _id: 'S04',
+  nome: 'Drenagem linfatica',
+  preco: 200
+}
+
+Q11 - Pagina 2
+{
+  _id: 'S03',
+  nome: 'Massagem relaxante',
+  preco: 180
+}
+{
+  _id: 'S04',
+  nome: 'Drenagem linfatica',
+  preco: 200
+}
+{
+  _id: 'S05',
+  nome: 'Depilacao',
+  preco: 250
+}
+
+Q12 - Profissionais especializados ativos
+{
+  _id: 'P03',
+  especialidades: [
+    'facial',
+    'corporal',
+    'depilacao'
+  ],
+  experienciaAnos: 10,
+  nome: 'Carla Souza'
+}
+{
+  _id: 'P01',
+  especialidades: [
+    'facial',
+    'corporal'
+  ],
+  experienciaAnos: 8,
+  nome: 'Ana Lima'
+}
+{
+  _id: 'P06',
+  especialidades: [
+    'facial',
+    'corporal'
+  ],
+  experienciaAnos: 6,
+  nome: 'Fabio Melo'
+}
+
+Q13 - Exibicao legivel
+{
+  _id: 'S01',
+  ativo: true,
+  categoria: 'facial',
+  duracaoMinutos: 60,
+  nome: 'Limpeza de pele',
+  preco: 120,
+  profissionaisIds: [
+    'P01',
+    'P03'
+  ]
+}
+Warning: Could not access fileat C:\Users\rober\AppData\Local\mongodb\mongosh\6b0e0ff70f979d5ee33c1ca4_log: EPERM: operation not permitted, open 'C:\Users\rober\AppData\Local\mongodb\mongosh\6b0e0ff70f979d5ee33c1ca4_log'
+OK - FIND
+OK - FINDONE
+OK - FINDONE inexistente
+OK - Campos da projecao
+OK - PROJECT nome
+OK - PROJECT valor
+OK - GTE inclui limite
+OK - SIZE exato
+OK - ALL permite extras
+OK - EXISTS inclui null
+OK - EXISTS false
+OK - SORT LIMIT
+OK - Paginacao
+OK - Filtro combinado
+OK - PRETTY preserva resultado
+15 verificacoes passaram.
+Warning: Could not access fileat C:\Users\rober\AppData\Local\mongodb\mongosh\6b0e0ff72aec00e96f0406aa_log: EPERM: operation not permitted, open 'C:\Users\rober\AppData\Local\mongodb\mongosh\6b0e0ff72aec00e96f0406aa_log'
+{
+  script: '03',
+  consultas: [
+    'UC18',
+    'UC19',
+    'UC20',
+    'UC21',
+    'UC22'
+  ],
+  contagens: [
+    3,
+    10,
+    6,
+    13,
+    8
+  ],
+  resultado: 'APROVADO'
+}
+Warning: Could not access fileat C:\Users\rober\AppData\Local\mongodb\mongosh\6b0e0ff87edc73f94f51ea84_log: EPERM: operation not permitted, open 'C:\Users\rober\AppData\Local\mongodb\mongosh\6b0e0ff87edc73f94f51ea84_log'
+{
+  script: '04',
+  contagens: [
+    5,
+    5,
+    22,
+    3,
+    10
+  ],
+  resultado: 'APROVADO'
+}
+APROVADO: seed demo repetivel; consultas nao alteraram as cargas; ambas as bases existentes preservadas.
+RESULTADO FINAL: APROVADO.

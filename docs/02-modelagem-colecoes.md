@@ -189,6 +189,7 @@ Legenda: **obrig.** = obrigatório · **opc.** = opcional (pode não existir no 
 | `pagamento` | objeto | sim | `{ forma, status, valor_pago, data_pagamento? }` (`data_pagamento` só quando `pago`) |
 | `motivo_cancelamento` | string | **opc.** | Só existe se `status = cancelado` (RN07) |
 | `observacoes` | string | opc. | |
+| `avaliacao_previa` | objeto | condicional | Obrigatório quando algum item exige avaliação prévia: `{ cliente_id, profissional_id, servicos_ids, aprovado, data_avaliacao }`. Registro mínimo de autorização; não é a avaliação de satisfação. |
 | `data_criacao` | date | sim | |
 
 ```json
@@ -296,6 +297,8 @@ O MongoDB não possui chaves estrangeiras. A integridade é de responsabilidade 
 - `cliente_id`, `profissional_id`, `pacote_id`, `servico_id` e `servicos_ids[]` devem existir nas coleções de origem.
 - Verificar RN02 (`$all`) **antes** de inserir um agendamento.
 - Ao inserir `itens[]`, copiar nome/categoria/preço do serviço (RN04).
+- A data deve pertencer a `profissionais.dias_atendimento`, no fuso `America/Recife`. A carga avança datas geradas até o próximo dia disponível; datas explícitas inválidas são rejeitadas.
+- RN10: antes de inserir um atendimento com serviço que exige avaliação, receber `avaliacao_previa.aprovado: true`, com o mesmo cliente e profissional habilitado, cobertura dos serviços exigidos e `data_avaliacao` BSON Date anterior ou igual a `data_criacao`. A carga fornece triagens fictícias explícitas e armazena o registro mínimo embutido. Não aprovar automaticamente nem confundir com `avaliacoes` de satisfação.
 - Remover um profissional/cliente que já possui agendamentos **não é permitido** nos scripts; usar `ativo: false`.
 
 *(Opcional)* O responsável pelo `01-setup-e-escrita.js` pode criar *schema validation* (`$jsonSchema`) em `agendamentos` e `avaliacoes` com `createCollection`, validando `status` e `nota`.

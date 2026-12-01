@@ -1,0 +1,311 @@
+Execucao UTC: 2026-12-01T00:01:55.5135625Z
+Banco isolado mantido para inspecao: clinica_estetica_testes_20261201000155500
+SHA256 do setup: 10A76BC9BE5276CDD5445047909F1739C60168D289BC44CB54D00D16FD3050AE
+Warning: Could not access fileat C:\Users\rober\AppData\Local\mongodb\mongosh\6b0e0e74a767a8932b07e4fc_log: EPERM: operation not permitted, open 'C:\Users\rober\AppData\Local\mongodb\mongosh\6b0e0e74a767a8932b07e4fc_log'
+{
+  ping: 1,
+  versao: '9.0.8'
+}
+Warning: Could not access fileat C:\Users\rober\AppData\Local\mongodb\mongosh\6b0e0e750c91cbdb1530708a_log: EPERM: operation not permitted, open 'C:\Users\rober\AppData\Local\mongodb\mongosh\6b0e0e750c91cbdb1530708a_log'
+ANTES DAS ATUALIZACOES
+{
+  preco: 900,
+  corporal: [
+    {
+      _id: 'srv_005',
+      preco_base: 150
+    },
+    {
+      _id: 'srv_006',
+      preco_base: 170
+    },
+    {
+      _id: 'srv_007',
+      preco_base: 750
+    }
+  ],
+  cancelamento: {
+    _id: 'agd_018',
+    cliente_id: 'cli_007',
+    profissional_id: 'pro_003',
+    data_hora_inicio: ISODate('2026-10-26T13:00:00.000Z'),
+    status: 'agendado',
+    itens: [
+      {
+        servico_id: 'srv_001',
+        nome_servico: 'Limpeza de Pele Profunda',
+        categoria: 'facial',
+        preco_cobrado: 180,
+        duracao_min: 60
+      }
+    ],
+    valor_total: 180,
+    pagamento: {
+      forma: 'cartao_credito',
+      status: 'pendente',
+      valor_pago: 0
+    },
+    data_criacao: ISODate('2026-10-19T13:00:00.000Z')
+  },
+  tags: [
+    'acne',
+    'hidratacao'
+  ]
+}
+{
+  operacao: 'RENAMECOLLECTION',
+  antes: [
+    {
+      _id: 'pac_900',
+      nome: 'Pacote Verão',
+      servicos_ids: [
+        'srv_005',
+        'srv_008'
+      ],
+      desconto_percentual: 15,
+      validade_dias: 60,
+      ativo: true
+    },
+    {
+      _id: 'pac_901',
+      nome: 'Pacote Renovação',
+      servicos_ids: [
+        'srv_002',
+        'srv_011'
+      ],
+      desconto_percentual: 10,
+      validade_dias: 45,
+      ativo: true
+    }
+  ],
+  depois: [
+    {
+      _id: 'pac_900',
+      nome: 'Pacote Verão',
+      servicos_ids: [
+        'srv_005',
+        'srv_008'
+      ],
+      desconto_percentual: 15,
+      validade_dias: 60,
+      ativo: true
+    },
+    {
+      _id: 'pac_901',
+      nome: 'Pacote Renovação',
+      servicos_ids: [
+        'srv_002',
+        'srv_011'
+      ],
+      desconto_percentual: 10,
+      validade_dias: 45,
+      ativo: true
+    }
+  ],
+  origem_ausente: true,
+  pacotes_permanentes: 4
+}
+Carga e operações de escrita concluídas em clinica_estetica_testes_20261201000155500.
+{
+  clientes: 8,
+  profissionais: 6,
+  servicos: 12,
+  pacotes: 4,
+  agendamentos: 22,
+  avaliacoes: 12,
+  pacotes_sazonais: 2
+}
+{
+  operacao: 'ADDTOSET repetido',
+  matchedCount: 1,
+  modifiedCount: 0
+}
+DEPOIS DAS ATUALIZAÇÕES
+{
+  preco: 950,
+  corporal: [
+    {
+      _id: 'srv_005',
+      preco_base: 135
+    },
+    {
+      _id: 'srv_006',
+      preco_base: 153
+    },
+    {
+      _id: 'srv_007',
+      preco_base: 675
+    }
+  ],
+  cancelamento: {
+    _id: 'agd_018',
+    cliente_id: 'cli_007',
+    profissional_id: 'pro_003',
+    data_hora_inicio: ISODate('2026-10-26T13:00:00.000Z'),
+    status: 'cancelado',
+    itens: [
+      {
+        servico_id: 'srv_001',
+        nome_servico: 'Limpeza de Pele Profunda',
+        categoria: 'facial',
+        preco_cobrado: 180,
+        duracao_min: 60
+      }
+    ],
+    valor_total: 180,
+    pagamento: {
+      forma: 'cartao_credito',
+      status: 'pendente',
+      valor_pago: 0
+    },
+    data_criacao: ISODate('2026-10-19T13:00:00.000Z'),
+    motivo_cancelamento: 'Cliente solicitou remarcação por conflito de horário.'
+  },
+  tags: [
+    'acne',
+    'hidratacao',
+    'pele_saudavel'
+  ],
+  datas_corrigidas: [
+    {
+      _id: 'agd_004',
+      data_hora_inicio: ISODate('2026-09-14T13:00:00.000Z')
+    },
+    {
+      _id: 'agd_011',
+      data_hora_inicio: ISODate('2026-10-05T13:00:00.000Z')
+    },
+    {
+      _id: 'agd_018',
+      data_hora_inicio: ISODate('2026-10-26T13:00:00.000Z')
+    }
+  ],
+  exemplo_triagem: {
+    cliente_id: 'cli_001',
+    profissional_id: 'pro_001',
+    servicos_ids: [
+      'srv_003'
+    ],
+    aprovado: true,
+    data_avaliacao: ISODate('2026-08-20T13:00:00.000Z')
+  }
+}
+{
+  testes: [
+    {
+      teste: 'Agenda: todos os atendimentos em dias de trabalho',
+      resultado: 'APROVADO'
+    },
+    {
+      teste: 'RN10: nove triagens aprovadas, vinculadas e anteriores ao cadastro',
+      resultado: 'APROVADO'
+    },
+    {
+      teste: 'RN10: sem triagem',
+      resultado: 'APROVADO'
+    },
+    {
+      teste: 'RN10: triagem reprovada',
+      resultado: 'APROVADO'
+    },
+    {
+      teste: 'RN10: outro cliente',
+      resultado: 'APROVADO'
+    },
+    {
+      teste: 'RN10: outro profissional',
+      resultado: 'APROVADO'
+    },
+    {
+      teste: 'RN10: serviço não coberto',
+      resultado: 'APROVADO'
+    },
+    {
+      teste: 'RN10: triagem posterior',
+      resultado: 'APROVADO'
+    },
+    {
+      teste: 'RN10: data sem tipo Date',
+      resultado: 'APROVADO'
+    },
+    {
+      teste: 'Agenda: domingo explicitamente solicitado',
+      resultado: 'APROVADO'
+    },
+    {
+      teste: 'Cliente inexistente',
+      resultado: 'APROVADO'
+    },
+    {
+      teste: 'Profissional inativo',
+      resultado: 'APROVADO'
+    },
+    {
+      teste: 'Serviço inexistente',
+      resultado: 'APROVADO'
+    },
+    {
+      teste: 'Profissional sem habilitação',
+      resultado: 'APROVADO'
+    },
+    {
+      teste: 'Contraindicação',
+      resultado: 'APROVADO'
+    },
+    {
+      teste: 'Pacote incompatível',
+      resultado: 'APROVADO'
+    },
+    {
+      teste: 'Sem itens',
+      resultado: 'APROVADO'
+    },
+    {
+      teste: 'Status inválido',
+      resultado: 'APROVADO'
+    },
+    {
+      teste: 'Avaliação de atendimento aberto',
+      resultado: 'APROVADO'
+    },
+    {
+      teste: 'Nota fora da faixa',
+      resultado: 'APROVADO'
+    },
+    {
+      teste: 'CPF duplicado',
+      resultado: 'APROVADO'
+    },
+    {
+      teste: 'E-mail duplicado',
+      resultado: 'APROVADO'
+    },
+    {
+      teste: 'Avaliação duplicada',
+      resultado: 'APROVADO'
+    },
+    {
+      teste: 'ADDTOSET: repetição não altera documento',
+      resultado: 'APROVADO'
+    },
+    {
+      teste: 'Cancelamento não pode ser repetido',
+      resultado: 'APROVADO'
+    },
+    {
+      teste: 'Reajustes, snapshots e remoção exclusiva dos descartáveis',
+      resultado: 'APROVADO'
+    },
+    {
+      teste: 'Referências, habilitações, notas e fidelidade',
+      resultado: 'APROVADO'
+    }
+  ],
+  total: 27,
+  falhas: 0
+}
+Warning: Could not access fileat C:\Users\rober\AppData\Local\mongodb\mongosh\6b0e0e778494e7e17a90bf6f_log: EPERM: operation not permitted, open 'C:\Users\rober\AppData\Local\mongodb\mongosh\6b0e0e778494e7e17a90bf6f_log'
+REEXECUCAO RECUSADA: Carga interrompida: existem coleções do projeto. Use uma base vazia; nenhum dado foi removido.
+APROVADO: reexecucao recusada sem alterar documentos ou indices.
+APROVADO: base original preservada, incluindo documentos e indices.
+RESULTADO FINAL: APROVADO.

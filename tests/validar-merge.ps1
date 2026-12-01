@@ -35,11 +35,25 @@ try {
   $demoAntes = Capturar $bancoDemo
   Rodar $demo $bancoDemo
   if ((Capturar $bancoDemo) -ne $demoAntes) { throw "Seed demo nao e repetivel." }
-  foreach ($nome in @('02-consultas-selecao.js', '02.5-verificar.js')) {
+  foreach ($nome in @('02-demo-selecao.js', '02.5-verificar.js')) {
     $codigo = (Get-Content -Raw -Encoding UTF8 (Join-Path $projeto ("scripts/" + $nome))).Replace('clinica_estetica_g4_demo', $bancoDemo)
     Rodar $codigo $bancoDemo
   }
+  $selecao = (Get-Content -Raw -Encoding UTF8 (Join-Path $projeto "scripts/02-consultas-selecao.js")).Replace('db.getSiblingDB("clinica_estetica")', ('db.getSiblingDB("' + $bancoPrincipal + '")'))
+  $captura = @'
+const grupos = [];
+function titulo() { grupos.push([]); }
+function registrar(valor) { grupos[grupos.length - 1].push(valor); }
+'@
+  $checagem = @'
+if (JSON.stringify(grupos.map(g => g.length)) !== "[1,4,5,1,3,2,2]" ||
+    grupos[0][0]._id !== "cli_001" || grupos[3][0] !== 13)
+  throw Error("Resultados inesperados em UC11–UC17");
+print("UC11–UC17 aprovados");
+'@
+  Rodar ($captura + "`n" + $selecao.Replace('print(', 'titulo(').Replace('printjson(', 'registrar(') + "`n" + $checagem) $bancoPrincipal
   $codigo03 = (Get-Content -Raw -Encoding UTF8 (Join-Path $projeto "scripts/03-busca-filtros-expressoes.js")).Replace('db.getSiblingDB("clinica_estetica")', ('db.getSiblingDB("' + $bancoPrincipal + '")'))
+  $codigo03 = $codigo03.Replace('.forEach(doc => printjson(doc));', ';')
   # Consumir os cursores para executar inclusive as expressoes no servidor.
   $codigo03 = [regex]::Replace($codigo03, '(db\.\w+\.find\([\s\S]*?\.pretty\(\))\s*;', 'integrationResults.push(($1).toArray());')
   $codigo03 = [regex]::Replace($codigo03, '(db\.\w+\.aggregate\(\[[\s\S]*?\]\))\s*;?', 'integrationResults.push(($1).toArray());')
@@ -50,6 +64,7 @@ printjson({script:"03",consultas:["UC18","UC19","UC20","UC21","UC22"],contagens,
 '@
   Rodar ('const integrationResults=[];' + "`n" + $codigo03 + "`n" + $verificacao03) $bancoPrincipal
   $codigo04 = Get-Content -Raw -Encoding UTF8 (Join-Path $projeto "scripts/04-agregacoes-lookup.js")
+  $codigo04 = $codigo04.Replace('db.getSiblingDB("clinica_estetica")', ('db.getSiblingDB("' + $bancoPrincipal + '")')).Replace('.forEach(doc => printjson(doc));', ';')
   $codigo04 = [regex]::Replace($codigo04, '(db\.\w+\.aggregate\(\[[\s\S]*?\]\))\s*;?', 'integrationResults.push(($1).toArray());')
   $verificacao04 = @'
 const contagens=integrationResults.map(r=>r.length);

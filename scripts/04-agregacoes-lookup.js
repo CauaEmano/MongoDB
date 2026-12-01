@@ -2,9 +2,12 @@
  * Arquivo: 04-agregacoes-lookup.js
  * Projeto: Clínica Estética — IF685
  * Objetivo: Consultas analíticas e relacionamentos
- * Autor: Integrante 5
  */
 
+db = db.getSiblingDB("clinica_estetica");
+
+// [UC23] Receita e ticket médio por profissional
+print("UC23");
 db.agendamentos.aggregate([
   {
     $match: {
@@ -23,10 +26,11 @@ db.agendamentos.aggregate([
   {
     $sort: { receita_total: -1 }
   }
-]);
+]).forEach(doc => printjson(doc));
 
-// ===== UC24: Maior atendimento por categoria =====
+// ===== UC24: Maior preço de item por categoria =====
 
+print("UC24");
 db.agendamentos.aggregate([
   {
     $match: { status: "concluido" }
@@ -40,10 +44,11 @@ db.agendamentos.aggregate([
       maior_valor: { $max: "$itens.preco_cobrado" }
     }
   }
-])
+]).forEach(doc => printjson(doc));
 
 // ===== UC25: Agenda detalhada =====
 
+print("UC25");
 db.agendamentos.aggregate([
   {
     $lookup: {
@@ -74,10 +79,11 @@ db.agendamentos.aggregate([
         }
     }
   }
-]);
+]).forEach(doc => printjson(doc));
 
 // [UC26] Ranking dos 3 profissionais mais bem avaliados
 
+print("UC26");
 db.profissionais.aggregate([
   {
     $lookup: {
@@ -103,16 +109,18 @@ db.profissionais.aggregate([
   {
     $sort: {
       media_avaliacoes: -1,
-      total_avaliacoes: -1
+      total_avaliacoes: -1,
+      _id: 1
     }
   },
   {
     $limit: 3
   }
-]);
+]).forEach(doc => printjson(doc));
 
 // [UC27] Serviços de cada pacote com preços e descontos
 
+print("UC27");
 db.pacotes.aggregate([
   {
     $lookup: {
@@ -163,4 +171,4 @@ db.pacotes.aggregate([
       servico: 1
     }
   }
-]);
+]).forEach(doc => printjson(doc));

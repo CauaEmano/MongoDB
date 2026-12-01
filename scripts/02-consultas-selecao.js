@@ -1,65 +1,37 @@
-// consultas :)
-(() => {
-  const banco = db.getSiblingDB('clinica_estetica_g4_demo');
-  const s = banco.servicos;
-  const p = banco.profissionais;
-  function mostrar(titulo, cursor) {
-    print('\n' + titulo);
+// Seleção e projeção sobre a carga da clínica (executar após 01).
+db = db.getSiblingDB("clinica_estetica");
 
+// [UC11] Localizar o cadastro pelo e-mail.
+print("UC11 — Cadastro por e-mail");
+printjson(db.clientes.findOne({ email: "cliente1@example.com" }, { nome: 1 }));
 
-    cursor.forEach(doc => printjson(doc)); // forEach(printjson) exibe todos os documentos desta consulta no script.
-  }
+// [UC12] Projetar os serviços ativos a partir de R$ 500.
+print("UC12 — Serviços a partir de R$ 500");
+db.servicos.find({ ativo: true, preco_base: { $gte: 500 } },
+  { _id: 0, nome: 1, categoria: 1, preco_base: 1 })
+  .sort({ preco_base: -1, _id: 1 }).pretty().forEach(doc => printjson(doc));
 
-  // Q01 - FIND: serviços faciais ativos
-  mostrar('Q01 - Servicos faciais ativos', s.find({categoria:'facial', ativo:true}).sort({_id:1}));
+// [UC13] Consultar os cinco maiores preços ativos.
+print("UC13 — Cinco serviços mais caros");
+db.servicos.find({ ativo: true }, { nome: 1, preco_base: 1 })
+  .sort({ preco_base: -1, _id: 1 }).limit(5).forEach(doc => printjson(doc));
 
-  // Q02 - FINDONE: busca pontual por identificador único --> retorna objeto ou null.
-  print('\nQ02 - Profissional P01');
-  printjson(p.findOne({_id:'P01'}, {_id:1, nome:1, especialidades:1}));
+// [UC14] Contar atendimentos concluídos.
+print("UC14 — Atendimentos concluídos");
+printjson(db.agendamentos.countDocuments({ status: "concluido" }));
 
-  // Q03 - Projeção no FIND: somente nome e preço, ocultando _id.
-  mostrar('Q03 - Catalogo resumido', s.find({ativo:true}, {_id:0, nome:1, preco:1}).sort({preco:1, _id:1}));
+// [UC15] Identificar os clientes cadastrados por indicação.
+print("UC15 — Clientes indicados");
+db.clientes.find({ indicado_por_cliente_id: { $exists: true } },
+  { nome: 1, indicado_por_cliente_id: 1 }).sort({ _id: 1 }).forEach(doc => printjson(doc));
 
-  // Q04 - PROJECT explícito: seleção e renomeação de campos na saída.
-  mostrar('Q04 - Projecao com $project', s.aggregate([
-    {$match:{ativo:true, categoria:'facial'}},
-    {$sort:{_id:1}},
-    {$project:{_id:0, servico:'$nome', valorReais:'$preco', duracaoMinutos:1}}
-  ]));
+// [UC16] Encontrar clientes com exatamente duas alergias.
+print("UC16 — Clientes com duas alergias");
+db.clientes.find({ alergias: { $size: 2 } }, { nome: 1, alergias: 1 })
+  .sort({ _id: 1 }).forEach(doc => printjson(doc));
 
-  // Q05 - GTE: inclui o limite 200.
-  mostrar('Q05 - Ativos com preco >= 200', s.find({ativo:true, preco:{$gte:200}}).sort({preco:1, _id:1}));
-
-  // Q06 - SIZE: exatamente duas especialidades, sem filtrar ativo.
-  // SIZE mede o array, não o número de resultados.
-  mostrar('Q06 - Exatamente duas especialidades', p.find({especialidades:{$size:2}}).sort({_id:1}));
-
-  // Q07 - ALL: exige ambas, permite especialidades adicionais. Não depende da ordem dos elementos no array.
-  mostrar('Q07 - Especialidades facial E corporal', p.find({especialidades:{$all:['facial','corporal']}}).sort({_id:1}));
-
-  // Q08 - EXISTS: campo presente, inclusive quando seu valor é null.
-  mostrar('Q08 - Campo email presente', p.find({email:{$exists:true}}, {_id:1, nome:1, email:1}).sort({_id:1}));
-
-  // Q09 - EXISTS false: campo ausente.
-  mostrar('Q09 - Campo email ausente', p.find({email:{$exists:false}}).sort({_id:1}));
-
-  // Q10 - SORT + LIMIT: três ativos mais caros.
-  mostrar('Q10 - Tres ativos mais caros', s.find({ativo:true}, {_id:1, nome:1, preco:1}).sort({preco:-1, _id:1}).limit(3));
-
-  // Q11 - Paginação: página 2, três resultados por página, preço crescente.
-  const pagina = 2;
-  const tamanhoPagina = 3;
-  mostrar('Q11 - Pagina 2', s.find({ativo:true}, {_id:1, nome:1, preco:1})
-    .sort({preco:1, _id:1}).skip((pagina-1)*tamanhoPagina).limit(tamanhoPagina));
-
-  // Q12 - Filtro combinado com projeção, ordenação e limite.
-  mostrar('Q12 - Profissionais especializados ativos', p.find({
-    ativo:true, experienciaAnos:{$gte:5},
-    especialidades:{$all:['facial','corporal']},
-    email:{$exists:true, $nin:[null,'']}
-  }, {_id:1, nome:1, experienciaAnos:1, especialidades:1})
-    .sort({experienciaAnos:-1, _id:1}).limit(5));
-
-  // Q13 - PRETTY literal, além do comentário equivalente acima.
-  mostrar('Q13 - Exibicao legivel', s.find({_id:'S01'}).pretty());
-})();
+// [UC17] Selecionar profissionais ativos com ambas as habilitações.
+print("UC17 — Profissionais de harmonização e toxina botulínica");
+db.profissionais.find({ ativo: true,
+  especialidades: { $all: ["harmonizacao_facial", "toxina_botulinica"] }
+}, { nome: 1, especialidades: 1 }).sort({ _id: 1 }).forEach(doc => printjson(doc));

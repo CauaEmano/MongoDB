@@ -14,6 +14,7 @@ db = db.getSiblingDB("clinica_estetica");
 // [UC18] Buscar serviços ativos por termo livre ("acne" ou "colágeno") ordenados por relevância
 // Nota: Utiliza $text com $search para compatibilidade com MongoDB Community local (o estágio $search isolado é exclusivo do Atlas Search).
 // Checklist: TEXT, SEARCH, PROJECT, SORT, PRETTY
+print("UC18");
 db.servicos.find(
   {
     $text: { $search: "acne colágeno" },
@@ -27,12 +28,13 @@ db.servicos.find(
     relevancia: { $meta: "textScore" },
     _id: 0
   }
-).sort({ relevancia: { $meta: "textScore" } }).pretty();
+).sort({ relevancia: { $meta: "textScore" } }).pretty().forEach(doc => printjson(doc));
 
 // ====== EXPRESSÕES E FILTROS EM ARRAYS ======
 
 // [UC19] Listar agendamentos em que o valor pago difere do valor total cobrado
 // Checklist: EXPR, PROJECT, PRETTY
+print("UC19");
 db.agendamentos.find(
   {
     $expr: {
@@ -46,10 +48,11 @@ db.agendamentos.find(
     "pagamento.valor_pago": 1,
     "pagamento.status": 1
   }
-).pretty();
+).pretty().forEach(doc => printjson(doc));
 
 // [UC20] Em agendamentos que contenham procedimentos injetáveis, projetar apenas os itens dessa categoria
 // Checklist: FILTER, PROJECT, PRETTY
+print("UC20");
 db.agendamentos.find(
   { "itens.categoria": "injetaveis" },
   {
@@ -64,12 +67,13 @@ db.agendamentos.find(
       }
     }
   }
-).pretty();
+).pretty().forEach(doc => printjson(doc));
 
 // ====== LÓGICA CONDICIONAL E FUNÇÕES CUSTOMIZADAS ======
 
 // [UC21] Classificar o ticket dos atendimentos concluídos em baixo (< 300), médio (300 a 899) ou alto (>= 900)
 // Checklist: AGGREGATE, MATCH, PROJECT, COND, SORT
+print("UC21");
 db.agendamentos.aggregate([
   { $match: { status: "concluido" } },
   {
@@ -93,11 +97,12 @@ db.agendamentos.aggregate([
     }
   },
   { $sort: { valor_total: -1 } }
-]);
+]).forEach(doc => printjson(doc));
 
 // [UC22] Mascarar CPF (LGPD) e gerar rótulo de perfil de fidelidade do cliente com função customizada no servidor
 // Nota de depreciação: O operador $function foi depreciado a partir do MongoDB 8.0 (e gera aviso de depreciação no mongosh/logs) por motivos de segurança e performance na execução de JavaScript server-side. Em produção, recomenda-se substituí-lo por operadores nativos do Aggregation Framework (como $concat e $substrCP).
 // Checklist: AGGREGATE, PROJECT, FUNCTION
+print("UC22");
 db.clientes.aggregate([
   {
     $project: {
@@ -126,4 +131,4 @@ db.clientes.aggregate([
       }
     }
   }
-]);
+]).forEach(doc => printjson(doc));

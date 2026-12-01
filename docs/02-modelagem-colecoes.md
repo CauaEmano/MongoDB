@@ -327,10 +327,9 @@ Para que `delete*` e `renameCollection` não quebrem as demais consultas, o seed
 
 ## 8. Ordem de execução dos scripts
 
-1. `01-setup-e-escrita.js` — `use`, índices, seed (`insertMany`), depois `insertOne`/`update*`/`rename`/`delete*` (seção final).
-2. `01-demo-consultas.js` — seed independente incorporado da main, para `clinica_estetica_g4_demo` (IDs `P01`/`S01`, campos `preco`, `duracaoMinutos` etc.). Preservado separadamente do contrato principal.
-3. `02-consultas-selecao.js` e `02.5-verificar.js` — selecionam explicitamente a demo; o segundo verifica os resultados do primeiro.
-4. `03-busca-filtros-expressoes.js` — seleciona `clinica_estetica` com `getSiblingDB`.
-5. `04-agregacoes-lookup.js` — executar conectado a `mongodb://localhost:27017/clinica_estetica`.
+1. `01-setup-e-escrita.js` cria a base, carrega os dados e executa UC01–UC10.
+2. `02-consultas-selecao.js` executa UC11–UC17.
+3. `03-busca-filtros-expressoes.js` executa UC18–UC22.
+4. `04-agregacoes-lookup.js` executa UC23–UC27.
 
-As consultas **não** modificam dados. Ao executar com `mongosh --file`, selecionar o banco por `getSiblingDB` ou pela URI da conexão, conforme os comandos do README. O esquema da demo atende às consultas `02`/`02.5`; o contrato das seções anteriores continua sendo o da base principal, usada por `01`/`03`/`04`.
+Os quatro scripts selecionam `clinica_estetica`. A demonstração complementar usa `clinica_estetica_g4_demo` e tem carga e verificação próprias. Consulte os comandos no [README](../README.md).

@@ -83,7 +83,7 @@ Cada caso de uso é implementado por pelo menos uma consulta nos scripts, coment
 | UC02 | Recepcionista | Cadastrar um novo cliente | `insertOne` | INSERTONE |
 | UC03 | Gerente | Cadastrar o catálogo, profissionais e demais dados iniciais | `insertMany` (seed) | — |
 | UC04 | Gerente | Reajustar preço de um serviço | `updateOne` + `$set` | UPDATEONE, SET |
-| UC05 | Gerente | Aplicar reajuste/desconto em toda uma categoria | `updateMany` + `$set`/`$mul` | UPDATEMANY, SET |
+| UC05 | Gerente | Aplicar reajuste/desconto em toda uma categoria | `updateMany` + `$set`/`$multiply` | UPDATEMANY, SET |
 | UC06 | Gerente | Adicionar uma tag a um serviço / um serviço a um pacote sem duplicar | `updateOne` + `$addToSet` | ADDTOSET |
 | UC07 | Recepcionista | Cancelar um agendamento com motivo | `updateOne` + `$set` | UPDATEONE, SET |
 | UC08 | Gerente | Atualizar `nota_media` dos profissionais | `updateMany` + `$set` | UPDATEMANY, SET |
@@ -116,8 +116,8 @@ Cada caso de uso é implementado por pelo menos uma consulta nos scripts, coment
 
 | UC | Ator | Descrição | Operação | Checklist |
 |---|---|---|---|---|
-| UC23 | Gerente | Receita total e ticket médio por profissional (somente concluídos) | `aggregate`: `$match` → `$group` (`$sum`, `$avg`) → `$sort` | AGGREGATE, MATCH, GROUP, SUM, AVG, SORT |
-| UC24 | Gerente | Maior atendimento (valor) por categoria de serviço | `$unwind` + `$group` + `$max` | GROUP, MAX |
+| UC23 | Gerente | Receita total e ticket médio por profissional (concluídos e pagos) | `aggregate`: `$match` → `$group` (`$sum`, `$avg`) → `$sort` | AGGREGATE, MATCH, GROUP, SUM, AVG, SORT |
+| UC24 | Gerente | Maior preço de item cobrado por categoria em atendimentos concluídos | `$unwind` + `$group` + `$max` | GROUP, MAX |
 | UC25 | Gerente | Agenda detalhada com nome do cliente e do profissional | `$lookup` (×2) + `$project` | LOOKUP, PROJECT |
 | UC26 | Gerente | Ranking de profissionais por nota média, top 3 | `$lookup` em `avaliacoes` + `$group` + `$limit` | LOOKUP, AVG, LIMIT |
 | UC27 | Gerente | Serviços de cada pacote com preço original e com desconto | `$lookup` em `servicos` + `$cond` | LOOKUP, COND |
@@ -126,9 +126,4 @@ Cada caso de uso é implementado por pelo menos uma consulta nos scripts, coment
 
 ## 7. Considerações sobre `$search`
 
-O operador `$search` pertence ao **MongoDB Atlas Search** e não funciona em um MongoDB local (Community). O grupo deve escolher **uma** das opções antes de implementar o UC18:
-
-1. **Usar Atlas (camada gratuita)** e criar um índice Atlas Search em `servicos` → `$search` real.
-2. **Ficar no MongoDB local**: usar `$text` + `$search` dentro de `$text: { $search: "..." }` (ambos satisfazem "TEXT" e "SEARCH" literalmente no operador `$text`) e documentar a limitação.
-
-Confirmar com a professora qual interpretação ela espera.
+O UC18 utiliza o índice textual local de serviços com `$text: { $search: "acne colágeno" }`. A pontuação `textScore` ordena os resultados por relevância. A execução dispensa um índice de MongoDB Search.

@@ -1,0 +1,814 @@
+MongoDB Community 8.0.12 | mongosh 2.5.6 | instância local isolada
+
+01-setup-e-escrita.js
+Carga e operações de escrita concluídas em clinica_estetica.
+{
+  clientes: 8,
+  profissionais: 6,
+  servicos: 12,
+  pacotes: 4,
+  agendamentos: 22,
+  avaliacoes: 12,
+  pacotes_sazonais: 2
+}
+
+02-consultas-selecao.js
+UC11 — Cadastro por e-mail
+{
+  _id: 'cli_001',
+  nome: 'Mariana Lopes'
+}
+UC12 — Serviços a partir de R$ 500
+{
+  nome: 'Bioestimulador de Colágeno',
+  categoria: 'injetaveis',
+  preco_base: 1500
+}
+{
+  nome: 'Preenchimento Labial',
+  categoria: 'injetaveis',
+  preco_base: 1100
+}
+{
+  nome: 'Toxina Botulínica (Botox)',
+  categoria: 'injetaveis',
+  preco_base: 950
+}
+{
+  nome: 'Criolipólise',
+  categoria: 'corporal',
+  preco_base: 675
+}
+UC13 — Cinco serviços mais caros
+{
+  _id: 'srv_012',
+  nome: 'Bioestimulador de Colágeno',
+  preco_base: 1500
+}
+{
+  _id: 'srv_004',
+  nome: 'Preenchimento Labial',
+  preco_base: 1100
+}
+{
+  _id: 'srv_003',
+  nome: 'Toxina Botulínica (Botox)',
+  preco_base: 950
+}
+{
+  _id: 'srv_007',
+  nome: 'Criolipólise',
+  preco_base: 675
+}
+{
+  _id: 'srv_011',
+  nome: 'Laser para Manchas',
+  preco_base: 480
+}
+UC14 — Atendimentos concluídos
+13
+UC15 — Clientes indicados
+{
+  _id: 'cli_003',
+  nome: 'Ana Silva',
+  indicado_por_cliente_id: 'cli_001'
+}
+{
+  _id: 'cli_005',
+  nome: 'Carla Souza',
+  indicado_por_cliente_id: 'cli_002'
+}
+{
+  _id: 'cli_008',
+  nome: 'Fernanda Rocha',
+  indicado_por_cliente_id: 'cli_003'
+}
+UC16 — Clientes com duas alergias
+{
+  _id: 'cli_001',
+  nome: 'Mariana Lopes',
+  alergias: [
+    'latex',
+    'lidocaina'
+  ]
+}
+{
+  _id: 'cli_005',
+  nome: 'Carla Souza',
+  alergias: [
+    'latex',
+    'perfume'
+  ]
+}
+UC17 — Profissionais de harmonização e toxina botulínica
+{
+  _id: 'pro_001',
+  nome: 'Dra. Helena Barros',
+  especialidades: [
+    'harmonizacao_facial',
+    'toxina_botulinica'
+  ]
+}
+{
+  _id: 'pro_002',
+  nome: 'Dr. Rafael Moura',
+  especialidades: [
+    'dermatologia',
+    'harmonizacao_facial',
+    'toxina_botulinica',
+    'tecnologias_esteticas'
+  ]
+}
+
+03-busca-filtros-expressoes.js
+UC18
+{
+  nome: 'Bioestimulador de Colágeno',
+  categoria: 'injetaveis',
+  preco_base: 1500,
+  tags: [
+    'colageno',
+    'flacidez'
+  ],
+  relevancia: 13.125
+}
+{
+  nome: 'Microagulhamento',
+  categoria: 'facial',
+  preco_base: 380,
+  tags: [
+    'colageno',
+    'acne'
+  ],
+  relevancia: 11.7
+}
+{
+  nome: 'Limpeza de Pele Profunda',
+  categoria: 'facial',
+  preco_base: 180,
+  tags: [
+    'acne',
+    'hidratacao',
+    'pele_saudavel'
+  ],
+  relevancia: 6.1
+}
+UC19
+{
+  _id: 'agd_013',
+  cliente_id: 'cli_002',
+  status: 'concluido',
+  valor_total: 120,
+  pagamento: {
+    status: 'pendente',
+    valor_pago: 0
+  }
+}
+{
+  _id: 'agd_014',
+  cliente_id: 'cli_003',
+  status: 'cancelado',
+  valor_total: 180,
+  pagamento: {
+    status: 'pendente',
+    valor_pago: 0
+  }
+}
+{
+  _id: 'agd_015',
+  cliente_id: 'cli_004',
+  status: 'cancelado',
+  valor_total: 150,
+  pagamento: {
+    status: 'pendente',
+    valor_pago: 0
+  }
+}
+{
+  _id: 'agd_016',
+  cliente_id: 'cli_005',
+  status: 'faltou',
+  valor_total: 60,
+  pagamento: {
+    status: 'pendente',
+    valor_pago: 0
+  }
+}
+{
+  _id: 'agd_017',
+  cliente_id: 'cli_006',
+  status: 'faltou',
+  valor_total: 480,
+  pagamento: {
+    status: 'pendente',
+    valor_pago: 0
+  }
+}
+{
+  _id: 'agd_018',
+  cliente_id: 'cli_007',
+  status: 'cancelado',
+  valor_total: 180,
+  pagamento: {
+    status: 'pendente',
+    valor_pago: 0
+  }
+}
+{
+  _id: 'agd_019',
+  cliente_id: 'cli_008',
+  status: 'confirmado',
+  valor_total: 120,
+  pagamento: {
+    status: 'pendente',
+    valor_pago: 0
+  }
+}
+{
+  _id: 'agd_020',
+  cliente_id: 'cli_001',
+  status: 'agendado',
+  valor_total: 900,
+  pagamento: {
+    status: 'pendente',
+    valor_pago: 0
+  }
+}
+{
+  _id: 'agd_021',
+  cliente_id: 'cli_002',
+  status: 'confirmado',
+  valor_total: 1100,
+  pagamento: {
+    status: 'pendente',
+    valor_pago: 0
+  }
+}
+{
+  _id: 'agd_022',
+  cliente_id: 'cli_003',
+  status: 'agendado',
+  valor_total: 180,
+  pagamento: {
+    status: 'pendente',
+    valor_pago: 0
+  }
+}
+UC20
+{
+  _id: 'agd_001',
+  cliente_id: 'cli_001',
+  profissional_id: 'pro_001',
+  data_hora_inicio: ISODate('2026-09-04T13:00:00.000Z'),
+  itens_injetaveis: [
+    {
+      servico_id: 'srv_003',
+      nome_servico: 'Toxina Botulínica (Botox)',
+      categoria: 'injetaveis',
+      preco_cobrado: 900,
+      duracao_min: 40
+    }
+  ]
+}
+{
+  _id: 'agd_002',
+  cliente_id: 'cli_002',
+  profissional_id: 'pro_002',
+  data_hora_inicio: ISODate('2026-09-07T13:00:00.000Z'),
+  itens_injetaveis: [
+    {
+      servico_id: 'srv_003',
+      nome_servico: 'Toxina Botulínica (Botox)',
+      categoria: 'injetaveis',
+      preco_cobrado: 900,
+      duracao_min: 40
+    },
+    {
+      servico_id: 'srv_012',
+      nome_servico: 'Bioestimulador de Colágeno',
+      categoria: 'injetaveis',
+      preco_cobrado: 1500,
+      duracao_min: 60
+    }
+  ]
+}
+{
+  _id: 'agd_006',
+  cliente_id: 'cli_006',
+  profissional_id: 'pro_002',
+  data_hora_inicio: ISODate('2026-09-19T13:00:00.000Z'),
+  itens_injetaveis: [
+    {
+      servico_id: 'srv_003',
+      nome_servico: 'Toxina Botulínica (Botox)',
+      categoria: 'injetaveis',
+      preco_cobrado: 900,
+      duracao_min: 40
+    },
+    {
+      servico_id: 'srv_012',
+      nome_servico: 'Bioestimulador de Colágeno',
+      categoria: 'injetaveis',
+      preco_cobrado: 1500,
+      duracao_min: 60
+    }
+  ]
+}
+{
+  _id: 'agd_009',
+  cliente_id: 'cli_002',
+  profissional_id: 'pro_001',
+  data_hora_inicio: ISODate('2026-09-28T13:00:00.000Z'),
+  itens_injetaveis: [
+    {
+      servico_id: 'srv_004',
+      nome_servico: 'Preenchimento Labial',
+      categoria: 'injetaveis',
+      preco_cobrado: 1100,
+      duracao_min: 50
+    }
+  ]
+}
+{
+  _id: 'agd_020',
+  cliente_id: 'cli_001',
+  profissional_id: 'pro_001',
+  data_hora_inicio: ISODate('2026-10-31T13:00:00.000Z'),
+  itens_injetaveis: [
+    {
+      servico_id: 'srv_003',
+      nome_servico: 'Toxina Botulínica (Botox)',
+      categoria: 'injetaveis',
+      preco_cobrado: 900,
+      duracao_min: 40
+    }
+  ]
+}
+{
+  _id: 'agd_021',
+  cliente_id: 'cli_002',
+  profissional_id: 'pro_002',
+  data_hora_inicio: ISODate('2026-11-03T13:00:00.000Z'),
+  itens_injetaveis: [
+    {
+      servico_id: 'srv_004',
+      nome_servico: 'Preenchimento Labial',
+      categoria: 'injetaveis',
+      preco_cobrado: 1100,
+      duracao_min: 50
+    }
+  ]
+}
+UC21
+{
+  _id: 'agd_002',
+  cliente_id: 'cli_002',
+  data_hora_inicio: ISODate('2026-09-07T13:00:00.000Z'),
+  valor_total: 2160,
+  faixa_ticket: 'alto'
+}
+{
+  _id: 'agd_006',
+  cliente_id: 'cli_006',
+  data_hora_inicio: ISODate('2026-09-19T13:00:00.000Z'),
+  valor_total: 2160,
+  faixa_ticket: 'alto'
+}
+{
+  _id: 'agd_009',
+  cliente_id: 'cli_002',
+  data_hora_inicio: ISODate('2026-09-28T13:00:00.000Z'),
+  valor_total: 1100,
+  faixa_ticket: 'alto'
+}
+{
+  _id: 'agd_004',
+  cliente_id: 'cli_004',
+  data_hora_inicio: ISODate('2026-09-14T13:00:00.000Z'),
+  valor_total: 941.6,
+  faixa_ticket: 'alto'
+}
+{
+  _id: 'agd_001',
+  cliente_id: 'cli_001',
+  data_hora_inicio: ISODate('2026-09-04T13:00:00.000Z'),
+  valor_total: 900,
+  faixa_ticket: 'alto'
+}
+{
+  _id: 'agd_010',
+  cliente_id: 'cli_004',
+  data_hora_inicio: ISODate('2026-10-01T13:00:00.000Z'),
+  valor_total: 800,
+  faixa_ticket: 'medio'
+}
+{
+  _id: 'agd_007',
+  cliente_id: 'cli_007',
+  data_hora_inicio: ISODate('2026-09-22T13:00:00.000Z'),
+  valor_total: 560,
+  faixa_ticket: 'medio'
+}
+{
+  _id: 'agd_011',
+  cliente_id: 'cli_006',
+  data_hora_inicio: ISODate('2026-10-05T13:00:00.000Z'),
+  valor_total: 560,
+  faixa_ticket: 'medio'
+}
+{
+  _id: 'agd_008',
+  cliente_id: 'cli_008',
+  data_hora_inicio: ISODate('2026-09-25T13:00:00.000Z'),
+  valor_total: 320,
+  faixa_ticket: 'medio'
+}
+{
+  _id: 'agd_003',
+  cliente_id: 'cli_003',
+  data_hora_inicio: ISODate('2026-09-10T13:00:00.000Z'),
+  valor_total: 180,
+  faixa_ticket: 'baixo'
+}
+{
+  _id: 'agd_013',
+  cliente_id: 'cli_002',
+  data_hora_inicio: ISODate('2026-10-10T13:00:00.000Z'),
+  valor_total: 120,
+  faixa_ticket: 'baixo'
+}
+{
+  _id: 'agd_005',
+  cliente_id: 'cli_005',
+  data_hora_inicio: ISODate('2026-09-16T13:00:00.000Z'),
+  valor_total: 60,
+  faixa_ticket: 'baixo'
+}
+{
+  _id: 'agd_012',
+  cliente_id: 'cli_008',
+  data_hora_inicio: ISODate('2026-10-07T13:00:00.000Z'),
+  valor_total: 60,
+  faixa_ticket: 'baixo'
+}
+UC22
+{
+  _id: 'cli_001',
+  nome: 'Mariana Lopes',
+  cpf_mascarado: '000.***.***-01',
+  rotulo_fidelidade: 'Mariana (Padrão - 90 pts) [Atenção: Alergias]'
+}
+{
+  _id: 'cli_002',
+  nome: 'João Almeida',
+  cpf_mascarado: '000.***.***-02',
+  rotulo_fidelidade: 'João (VIP - 326 pts)'
+}
+{
+  _id: 'cli_003',
+  nome: 'Ana Silva',
+  cpf_mascarado: '000.***.***-03',
+  rotulo_fidelidade: 'Ana (Padrão - 18 pts) [Atenção: Alergias]'
+}
+{
+  _id: 'cli_004',
+  nome: 'Bruno Costa',
+  cpf_mascarado: '000.***.***-04',
+  rotulo_fidelidade: 'Bruno (VIP - 174 pts)'
+}
+{
+  _id: 'cli_005',
+  nome: 'Carla Souza',
+  cpf_mascarado: '000.***.***-05',
+  rotulo_fidelidade: 'Carla (Padrão - 6 pts) [Atenção: Alergias]'
+}
+{
+  _id: 'cli_006',
+  nome: 'Diego Santos',
+  cpf_mascarado: '000.***.***-06',
+  rotulo_fidelidade: 'Diego (VIP - 272 pts)'
+}
+{
+  _id: 'cli_007',
+  nome: 'Elisa Lima',
+  cpf_mascarado: '000.***.***-07',
+  rotulo_fidelidade: 'Elisa (Padrão - 56 pts) [Atenção: Alergias]'
+}
+{
+  _id: 'cli_008',
+  nome: 'Fernanda Rocha',
+  cpf_mascarado: '000.***.***-08',
+  rotulo_fidelidade: 'Fernanda (Padrão - 38 pts)'
+}
+
+04-agregacoes-lookup.js
+UC23
+{
+  _id: 'pro_002',
+  quantidade: 3,
+  receita_total: 5120,
+  ticket_medio: 1706.6666666666667
+}
+{
+  _id: 'pro_001',
+  quantidade: 2,
+  receita_total: 2000,
+  ticket_medio: 1000
+}
+{
+  _id: 'pro_003',
+  quantidade: 3,
+  receita_total: 1300,
+  ticket_medio: 433.3333333333333
+}
+{
+  _id: 'pro_004',
+  quantidade: 2,
+  receita_total: 1261.6,
+  ticket_medio: 630.8
+}
+{
+  _id: 'pro_005',
+  quantidade: 2,
+  receita_total: 120,
+  ticket_medio: 60
+}
+UC24
+{
+  _id: 'injetaveis',
+  maior_valor: 1500
+}
+{
+  _id: 'sobrancelhas',
+  maior_valor: 60
+}
+{
+  _id: 'laser',
+  maior_valor: 480
+}
+{
+  _id: 'corporal',
+  maior_valor: 750
+}
+{
+  _id: 'facial',
+  maior_valor: 380
+}
+UC25
+{
+  _id: 'agd_001',
+  data_hora_inicio: ISODate('2026-09-04T13:00:00.000Z'),
+  status: 'concluido',
+  nome_cliente: 'Mariana Lopes',
+  nome_profissional: 'Dra. Helena Barros'
+}
+{
+  _id: 'agd_002',
+  data_hora_inicio: ISODate('2026-09-07T13:00:00.000Z'),
+  status: 'concluido',
+  nome_cliente: 'João Almeida',
+  nome_profissional: 'Dr. Rafael Moura'
+}
+{
+  _id: 'agd_003',
+  data_hora_inicio: ISODate('2026-09-10T13:00:00.000Z'),
+  status: 'concluido',
+  nome_cliente: 'Ana Silva',
+  nome_profissional: 'Camila Duarte'
+}
+{
+  _id: 'agd_004',
+  data_hora_inicio: ISODate('2026-09-14T13:00:00.000Z'),
+  status: 'concluido',
+  nome_cliente: 'Bruno Costa',
+  nome_profissional: 'Beatriz Nogueira'
+}
+{
+  _id: 'agd_005',
+  data_hora_inicio: ISODate('2026-09-16T13:00:00.000Z'),
+  status: 'concluido',
+  nome_cliente: 'Carla Souza',
+  nome_profissional: 'Larissa Campos'
+}
+{
+  _id: 'agd_006',
+  data_hora_inicio: ISODate('2026-09-19T13:00:00.000Z'),
+  status: 'concluido',
+  nome_cliente: 'Diego Santos',
+  nome_profissional: 'Dr. Rafael Moura'
+}
+{
+  _id: 'agd_007',
+  data_hora_inicio: ISODate('2026-09-22T13:00:00.000Z'),
+  status: 'concluido',
+  nome_cliente: 'Elisa Lima',
+  nome_profissional: 'Camila Duarte'
+}
+{
+  _id: 'agd_008',
+  data_hora_inicio: ISODate('2026-09-25T13:00:00.000Z'),
+  status: 'concluido',
+  nome_cliente: 'Fernanda Rocha',
+  nome_profissional: 'Beatriz Nogueira'
+}
+{
+  _id: 'agd_009',
+  data_hora_inicio: ISODate('2026-09-28T13:00:00.000Z'),
+  status: 'concluido',
+  nome_cliente: 'João Almeida',
+  nome_profissional: 'Dra. Helena Barros'
+}
+{
+  _id: 'agd_010',
+  data_hora_inicio: ISODate('2026-10-01T13:00:00.000Z'),
+  status: 'concluido',
+  nome_cliente: 'Bruno Costa',
+  nome_profissional: 'Dr. Rafael Moura'
+}
+{
+  _id: 'agd_011',
+  data_hora_inicio: ISODate('2026-10-05T13:00:00.000Z'),
+  status: 'concluido',
+  nome_cliente: 'Diego Santos',
+  nome_profissional: 'Camila Duarte'
+}
+{
+  _id: 'agd_012',
+  data_hora_inicio: ISODate('2026-10-07T13:00:00.000Z'),
+  status: 'concluido',
+  nome_cliente: 'Fernanda Rocha',
+  nome_profissional: 'Larissa Campos'
+}
+{
+  _id: 'agd_013',
+  data_hora_inicio: ISODate('2026-10-10T13:00:00.000Z'),
+  status: 'concluido',
+  nome_cliente: 'João Almeida',
+  nome_profissional: 'Beatriz Nogueira'
+}
+{
+  _id: 'agd_014',
+  data_hora_inicio: ISODate('2026-10-13T13:00:00.000Z'),
+  status: 'cancelado',
+  nome_cliente: 'Ana Silva',
+  nome_profissional: 'Camila Duarte'
+}
+{
+  _id: 'agd_015',
+  data_hora_inicio: ISODate('2026-10-16T13:00:00.000Z'),
+  status: 'cancelado',
+  nome_cliente: 'Bruno Costa',
+  nome_profissional: 'Beatriz Nogueira'
+}
+{
+  _id: 'agd_016',
+  data_hora_inicio: ISODate('2026-10-19T13:00:00.000Z'),
+  status: 'faltou',
+  nome_cliente: 'Carla Souza',
+  nome_profissional: 'Larissa Campos'
+}
+{
+  _id: 'agd_017',
+  data_hora_inicio: ISODate('2026-10-22T13:00:00.000Z'),
+  status: 'faltou',
+  nome_cliente: 'Diego Santos',
+  nome_profissional: 'Dr. Rafael Moura'
+}
+{
+  _id: 'agd_018',
+  data_hora_inicio: ISODate('2026-10-26T13:00:00.000Z'),
+  status: 'cancelado',
+  nome_cliente: 'Elisa Lima',
+  nome_profissional: 'Camila Duarte'
+}
+{
+  _id: 'agd_019',
+  data_hora_inicio: ISODate('2026-10-28T13:00:00.000Z'),
+  status: 'confirmado',
+  nome_cliente: 'Fernanda Rocha',
+  nome_profissional: 'Beatriz Nogueira'
+}
+{
+  _id: 'agd_020',
+  data_hora_inicio: ISODate('2026-10-31T13:00:00.000Z'),
+  status: 'agendado',
+  nome_cliente: 'Mariana Lopes',
+  nome_profissional: 'Dra. Helena Barros'
+}
+{
+  _id: 'agd_021',
+  data_hora_inicio: ISODate('2026-11-03T13:00:00.000Z'),
+  status: 'confirmado',
+  nome_cliente: 'João Almeida',
+  nome_profissional: 'Dr. Rafael Moura'
+}
+{
+  _id: 'agd_022',
+  data_hora_inicio: ISODate('2026-11-06T13:00:00.000Z'),
+  status: 'agendado',
+  nome_cliente: 'Ana Silva',
+  nome_profissional: 'Camila Duarte'
+}
+UC26
+{
+  _id: 'pro_004',
+  nome: 'Beatriz Nogueira',
+  media_avaliacoes: 4.5,
+  total_avaliacoes: 2
+}
+{
+  _id: 'pro_002',
+  nome: 'Dr. Rafael Moura',
+  media_avaliacoes: 4,
+  total_avaliacoes: 3
+}
+{
+  _id: 'pro_003',
+  nome: 'Camila Duarte',
+  media_avaliacoes: 4,
+  total_avaliacoes: 3
+}
+UC27
+{
+  desconto_percentual: 12,
+  pacote: 'Pacote Corpo em Foco',
+  servico: 'Criolipólise',
+  categoria: 'corporal',
+  preco_original: 675,
+  preco_com_desconto: 594
+}
+{
+  desconto_percentual: 12,
+  pacote: 'Pacote Corpo em Foco',
+  servico: 'Drenagem Linfática',
+  categoria: 'corporal',
+  preco_original: 135,
+  preco_com_desconto: 118.8
+}
+{
+  desconto_percentual: 12,
+  pacote: 'Pacote Corpo em Foco',
+  servico: 'Massagem Modeladora',
+  categoria: 'corporal',
+  preco_original: 153,
+  preco_com_desconto: 134.64
+}
+{
+  desconto_percentual: 8,
+  pacote: 'Pacote Facial Essencial',
+  servico: 'Design de Sobrancelhas',
+  categoria: 'sobrancelhas',
+  preco_original: 60,
+  preco_com_desconto: 55.2
+}
+{
+  desconto_percentual: 8,
+  pacote: 'Pacote Facial Essencial',
+  servico: 'Limpeza de Pele Profunda',
+  categoria: 'facial',
+  preco_original: 180,
+  preco_com_desconto: 165.6
+}
+{
+  desconto_percentual: 15,
+  pacote: 'Pacote Noiva',
+  servico: 'Design de Sobrancelhas',
+  categoria: 'sobrancelhas',
+  preco_original: 60,
+  preco_com_desconto: 51
+}
+{
+  desconto_percentual: 15,
+  pacote: 'Pacote Noiva',
+  servico: 'Limpeza de Pele Profunda',
+  categoria: 'facial',
+  preco_original: 180,
+  preco_com_desconto: 153
+}
+{
+  desconto_percentual: 15,
+  pacote: 'Pacote Noiva',
+  servico: 'Microagulhamento',
+  categoria: 'facial',
+  preco_original: 380,
+  preco_com_desconto: 323
+}
+{
+  desconto_percentual: 10,
+  pacote: 'Pacote Rejuvenescimento',
+  servico: 'Bioestimulador de Colágeno',
+  categoria: 'injetaveis',
+  preco_original: 1500,
+  preco_com_desconto: 1350
+}
+{
+  desconto_percentual: 10,
+  pacote: 'Pacote Rejuvenescimento',
+  servico: 'Toxina Botulínica (Botox)',
+  categoria: 'injetaveis',
+  preco_original: 950,
+  preco_com_desconto: 855
+}
+
+Testes de escrita e integridade: 27 aprovados.
+Demonstração complementar: 15 verificações aprovadas.
